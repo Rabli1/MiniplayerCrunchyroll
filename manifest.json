@@ -1,12 +1,41 @@
 {
   "manifest_version": 3,
   "name": "Crunchyroll Mini+",
-  "version": "1.0.0",
-  "description": "Floating mini-player controls for Crunchyroll with automatic Picture-in-Picture.",
-  "permissions": ["storage", "activeTab"],
-  "host_permissions": ["https://www.crunchyroll.com/*"],
-  "action": {"default_title": "Crunchyroll Mini+", "default_popup": "popup.html"},
-  "content_scripts": [{"matches": ["https://www.crunchyroll.com/*"], "js": ["content.js"], "run_at": "document_idle", "all_frames": false}],
-  "commands": {"toggle-mini-player": {"suggested_key": {"default": "Alt+Shift+P", "mac": "MacCtrl+Shift+P"}, "description": "Toggle Crunchyroll mini-player"}},
-  "background": {"service_worker": "background.js"}
+  "version": "1.1.0",
+  "description": "Minimalist floating player for Crunchyroll with episode navigation and playback controls.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.crunchyroll.com/*"
+  ],
+  "action": {
+    "default_title": "Crunchyroll Mini+",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.crunchyroll.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "commands": {
+    "toggle-mini-player": {
+      "suggested_key": {
+        "default": "Alt+Shift+P",
+        "mac": "MacCtrl+Shift+P"
+      },
+      "description": "Toggle Crunchyroll mini-player"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
 }
