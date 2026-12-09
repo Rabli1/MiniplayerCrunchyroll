@@ -23,9 +23,32 @@
     return 'Mini-player opened.';
   }
   async function openNative(video){
-    if(!document.pictureInPictureEnabled || !video.requestPictureInPicture) throw Error('Native Picture-in-Picture is unavailable for this video.');
-    currentVideo=video;
-    await video.requestPictureInPicture();
+    if(!document.pictureInPictureEnabled || !video.requestPictureInPicture) {
+      throw Error('Native Picture-in-Picture is unavailable for this video.');
+    }
+    // Some players set this advisory HTML attribute. Removing it does not bypass DRM
+    // or Chrome's browser-level PiP restrictions.
+    const originalAttribute = video.getAttribute('disablepictureinpicture');
+    const originallyDisabled = video.disablePictureInPicture;
+    video.disablePictureInPicture = false;
+    video.removeAttribute('disablepictureinpicture');
+    const restoreSetting = () => {
+      video.removeEventListener('leavepictureinpicture', restoreSetting);
+      if (originalAttribute !== null) video.setAttribute('disablepictureinpicture', originalAttribute);
+      else video.removeAttribute('disablepictureinpicture');
+      video.disablePictureInPicture = originallyDisabled;
+    };
+    try {
+      currentVideo=video;
+      await video.requestPictureInPicture();
+      video.addEventListener('leavepictureinpicture', restoreSetting, {once:true});
+    } catch (err) {
+      restoreSetting();
+      if (err?.name === 'NotAllowedError') {
+        throw Error('Chrome blocked Picture-in-Picture. Start playback and click the extension again. DRM or player restrictions may still apply.');
+      }
+      throw err;
+    }
   }
   function makeButton(doc,label,title,fn){
     const button=doc.createElement('button');button.textContent=label;button.title=title;button.type='button';button.addEventListener('click',fn);return button;
