@@ -33,5 +33,8 @@
 - **Subtitles missing:** Try Crunchyroll's native subtitles in the original player; browser-exposed tracks may be absent.
 - **Shortcut not working:** Check `chrome://extensions/shortcuts` for conflicts.
 
+
+- **`disablePictureInPicture` error:** In native mode, the extension temporarily clears the video's `disablePictureInPicture` attribute and restores it after PiP exits or if opening fails. This does not override DRM or other browser restrictions. Reload the unpacked extension and refresh the episode after updating.
+
 ## Privacy
 The extension reads only Crunchyroll pages to locate the HTML video element and stores local settings in Chrome sync storage. No data is transmitted by extension code.
