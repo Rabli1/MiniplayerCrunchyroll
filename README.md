@@ -10,6 +10,8 @@
 7. Optional shortcut: Alt+Shift+P (on macOS Ctrl+Shift+P); customize at `chrome://extensions/shortcuts`.
 
 ## Features
+- Minimal icon-only controls that appear on hover or keyboard focus in the custom mini-player (no persistent text bar).
+- Next episode button (skip to the next episode) uses Crunchyroll's own page links or buttons when available. Because Crunchyroll navigation loads a new episode, the PiP window may close and need reopening.
 - Chrome Document Picture-in-Picture window with play/pause, ±10 seconds, seek, volume, speed, and return-to-tab controls.
 - Native PiP fallback selectable from popup.
 - Optional automatic PiP on tab switch (best effort; browser user-activation rules can block it).
